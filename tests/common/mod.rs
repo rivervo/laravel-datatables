@@ -43,6 +43,8 @@ async fn users_flat(request: Request) -> laravel::Result<Response> {
         .await
 }
 
+laravel::db::migrations!(fn migrations = "tests/database/migrations");
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -56,7 +58,7 @@ pub fn configure() -> ApplicationBuilder {
                 route.get("/users/flat", users_flat);
             });
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(migrations())
         .refresh_database()
 }
 

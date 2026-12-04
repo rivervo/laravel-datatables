@@ -3,7 +3,7 @@
 `laravel-datatables` is a port of [yajra/laravel-datatables](https://github.com/yajra/laravel-datatables) (`yajra/laravel-datatables-oracle` on Packagist) to [Laravel Rust](https://crates.io/crates/laravel-rust). It is the server side of [jQuery DataTables](https://datatables.net): it reads the request DataTables sends (`draw`, `start`, `length`, `search`, `order`, `columns`), searches, sorts, and pages a model query, a table query, or rows in memory, and answers with the JSON DataTables expects.
 
 > [!NOTE]
-> This is a community port maintained by [Rivervo](https://github.com/rivervo). It is not an official package of Arjay Angeles or the yajra/laravel-datatables project. Version 0.1 follows yajra/laravel-datatables **v13.3.2** for the core API: the same request format, response, settings, and search behaviour, with Rust naming. The rest is listed under [Not yet ported](#not-yet-ported-planned-for-02). All credit for the design goes to Arjay Angeles and the package's contributors.
+> This is a community port maintained by [Rivervo](https://github.com/rivervo). It is not an official package of Arjay Angeles or the yajra/laravel-datatables project. Version 0.1 follows yajra/laravel-datatables **v13.3.2** for the core API: the same request format, response, settings, and search behaviour, with Rust naming. The rest is listed under [Not yet ported](#not-yet-ported-planned-for-a-later-release). All credit for the design goes to Arjay Angeles and the package's contributors.
 
 - [Installation](#installation)
 - [Usage](#usage)
@@ -17,7 +17,7 @@
 - [Errors](#errors)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -234,7 +234,7 @@ cargo test
 - **`json.options`**: only `JSON_PRETTY_PRINT` changes the output, and slashes and Unicode are never escaped (as with PHP's `JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE`).
 - **Error status and messages**: an invalid column name is a `400` when returned (PHP: an uncaught `InvalidArgumentException`, `500`), and the `error` message is not passed through translations.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - Regular-expression column search on the query and eloquent engines (driver-specific `REGEXP` / `~*` SQL); it fails with `RegexNotSupported` for now. The collection engine supports it.
 - Relationship columns on the eloquent engine (`posts.title` resolved through the model's relations with automatic joins, `belongsTo`/`hasMany`/`morphTo` and deep relations).
